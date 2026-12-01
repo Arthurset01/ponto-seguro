@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="chat-shell">
+ <div class="chat-head"><div><span class="eyebrow">CONVERSA ANÔNIMA</span><h1>{{ "Sua área de estudante." if papel == "estudante" else "Sua área de ouvinte." }}</h1></div><span class="secure">● conexão ativa</span></div>
+ <div class="identity">Seu código temporário: <b>{{ anon }}</b> <span>· não compartilhe informações pessoais</span></div>
+ <div id="messages" class="messages"><div class="welcome-note">A conversa começou. Você pode falar no seu tempo. 💙</div></div>
+ <form id="send-form" class="composer"><textarea id="message" maxlength="1200" placeholder="Escreva com calma… (máx. 1.200 caracteres)" required></textarea><button type="submit">Enviar <span>↗</span></button></form>
+ <div id="feedback" class="feedback" aria-live="polite"></div>
+ <div class="chat-bottom"><span>Gentileza e respeito fazem parte desta conversa.</span>
+ <form method="post" action="{{ url_for('encerrar') }}" onsubmit="return confirm('Encerrar e apagar o histórico desta conversa?')"><button class="end-button">Encerrar conversa ×</button></form></div>
+</section>
+<div id="risk-modal" class="modal hidden"><div class="modal-card"><div class="modal-symbol">♡</div><span class="eyebrow">VOCÊ MERECE APOIO</span><h2>Não precisa enfrentar isso sem ajuda.</h2><p>Este espaço oferece acolhimento entre colegas, mas não substitui ajuda profissional. Se houver risco imediato, procure um adulto de confiança ou o serviço de emergência local.</p><div class="cvv-large">CVV <b>188</b><small>Ligação gratuita · 24 horas</small></div><p>Também há atendimento por chat em <a href="https://cvv.org.br" target="_blank" rel="noopener">cvv.org.br</a>.</p><button onclick="document.getElementById('risk-modal').classList.add('hidden')">Entendi</button></div></div>
+<script>
+const list=document.getElementById('messages'), feedback=document.getElementById('feedback');
+let last='';
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+async function load(){
+ try{
+  const r=await fetch("{{ url_for('mensagens') }}"); const d=await r.json();
+  const key=JSON.stringify(d.mensagens); if(key!==last){last=key; list.innerHTML='<div class="welcome-note">A conversa começou. Você pode falar no seu tempo. 💙</div>'+d.mensagens.map(m=>`<div class="bubble ${m.papel==='{{ papel }}'?'mine':'theirs'}"><small>${m.papel==='{{ papel }}'?'Você':'Pessoa ouvinte'}</small><p>${esc(m.conteudo)}</p></div>`).join(''); list.scrollTop=list.scrollHeight;}
+ }catch(e){}
+}
+document.getElementById('send-form').addEventListener('submit',async e=>{
+ e.preventDefault(); const field=document.getElementById('message'); const body=new URLSearchParams({mensagem:field.value});
+ const r=await fetch("{{ url_for('enviar') }}",{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body});
+ const d=await r.json(); if(!r.ok){feedback.textContent=d.erro||'Não foi possível enviar.';return;}
+ field.value=''; feedback.textContent='Mensagem enviada.'; if(d.risco){document.getElementById('risk-modal').classList.remove('hidden');}
+ await load();
+});
+load(); setInterval(load,1800);
+</script>
+{% endblock %}

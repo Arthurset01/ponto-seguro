@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="waiting">
+  <div class="orbit"><span>✓</span></div>
+  <div class="eyebrow">AVALIAÇÃO ANÔNIMA</div>
+  <h1>Esta conversa <em>ajudou?</em></h1>
+  <p class="lead">Sua resposta é opcional e não fica vinculada ao conteúdo da conversa.</p>
+  <form method="post" class="choice-panel" style="max-width:480px;margin:25px auto 0;display:grid;gap:12px">
+    <button class="choice choice-primary" name="resposta" value="Sim">Sim</button>
+    <button class="choice" name="resposta" value="Um pouco">Um pouco</button>
+    <button class="choice" name="resposta" value="Não">Não</button>
+    <a class="back-link" href="{{ url_for('index') }}">Pular avaliação</a>
+  </form>
+</section>
+{% endblock %}

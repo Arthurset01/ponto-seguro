@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ponto Seguro — apoio anônimo</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">P</span> Ponto Seguro</a>
+  <span class="top-note"><span class="live-dot"></span> espaço de acolhimento</span>
+</header>
+<main class="page">
+  {% with notices = get_flashed_messages() %}
+    {% if notices %}<div class="notice">{{ notices[0] }}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>Ponto Seguro · Um espaço de escuta entre estudantes</footer>
+</body>
+</html>

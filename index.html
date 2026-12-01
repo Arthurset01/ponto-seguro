@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="eyebrow">ESCUTA • RESPEITO • PRIVACIDADE</div>
+  <h1>Você não precisa<br><em>passar por tudo só.</em></h1>
+  <p class="lead">Um espaço anônimo para conversar, desabafar e encontrar alguém disposto a ouvir — com respeito e sem julgamentos.</p>
+  <div class="privacy"><span>✳</span><div><b>Anonimato desde o início</b><small>Não pedimos nome, e-mail ou matrícula. Você recebe um código temporário.</small></div></div>
+</section>
+<section class="choice-panel">
+  <div class="panel-heading"><div><span class="eyebrow">COMECE POR AQUI</span><h2>Como você quer participar?</h2></div><span class="step">01 / 02</span></div>
+  <div class="choices">
+    <form method="post" action="{{ url_for('entrar') }}">
+      <input type="hidden" name="papel" value="estudante">
+      <button class="choice choice-primary" type="submit"><span class="choice-icon">♡</span><span><b>Sou Estudante</b><small>Tenho algo no coração e gostaria de ser ouvido(a).</small></span><span class="arrow">↗</span></button>
+    </form>
+    <form method="post" action="{{ url_for('entrar') }}">
+      <input type="hidden" name="papel" value="ouvinte">
+      <button class="choice" type="submit"><span class="choice-icon">☼</span><span><b>Sou Ouvinte</b><small>Posso oferecer atenção e escuta respeitosa.</small></span><span class="arrow">↗</span></button>
+    </form>
+  </div>
+  <div class="panel-foot"><span>◈</span> Conversas temporárias. Ao encerrar, o histórico é apagado.</div>
+</section>
+<section class="guidelines"><div><b>Um combinado importante</b><p>Seja gentil. Não compartilhe dados pessoais. Este espaço não substitui atendimento profissional. Em uma emergência, procure um adulto de confiança ou serviço de emergência.</p></div><div class="cvv">CVV <b>188</b><small>ligação gratuita · 24h<br><a href="https://cvv.org.br" target="_blank" rel="noopener">cvv.org.br</a></small></div></section>
+{% endblock %}
